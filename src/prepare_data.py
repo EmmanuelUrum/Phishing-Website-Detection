@@ -20,9 +20,13 @@ def prepare(raw_path: Path = RAW, out_path: Path = OUT) -> pd.DataFrame:
     n_dup = n_raw - len(df)
 
     df = df.drop(columns=[c for c in TEXT_COLS if c in df.columns])
+    df = df.drop_duplicates()
     n_missing = int(df.isna().sum().sum())
     df = df.dropna()
 
+    print(f"Removed {n_dup} duplicate URLs")
+    print(f"Removed {n_missing} missing values")
+    print(f"Final dataset: {df.shape}")
 
     df["label"] = 1- df["label"].astype(int)
     out_path.parent.mkdir(parents=True, exist_ok=True)
