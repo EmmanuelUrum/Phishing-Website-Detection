@@ -1,1 +1,6 @@
 model,accuracy,precision,recall,f1,roc_auc
+Decision Tree,1.0000,1.0000,1.0000,1.0000,1.0000
+Random Forest,1.0000,1.0000,1.0000,1.0000,1.0000
+Neural Network,0.9999,1.0000,0.9998,0.9999,1.0000
+Logistic Regression,0.9999,0.9999,0.9998,0.9999,1.0000
+SVM,0.9999,1.0000,0.9997,0.9998,1.0000
